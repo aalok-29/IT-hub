@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT HUB COLIVING PG – Hinjewadi, Pune</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+  :root {
+    --primary:#0ea5e9; --primary-2:#06b6d4; --g3:#10b981; --accent:#f59e0b;
+    --rgb:14,165,233; --rgb2:6,182,212;
+    --d1:#062a36; --d2:#0b3b4d; --d3:#0f5468; --foot:#04202a;
+    --ink:#0f172a; --muted:#64748b; --soft:#f0faff; --line:#dcedf5;
+    --grad:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 55%,var(--g3) 100%);
+  }
+  html { scroll-behavior:smooth; scroll-padding-top:76px; }
+  body { font-family:"Plus Jakarta Sans",system-ui,sans-serif; color:var(--ink); background:#fff; overflow-x:hidden; }
+  h1,h2,h3,h4 { font-weight:800; letter-spacing:-.02em; }
+  .text-grad { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .btn-grad { background:var(--grad); color:#fff; border:0; border-radius:50px; padding:.8rem 1.8rem; font-weight:600;
+              box-shadow:0 10px 25px -8px rgba(var(--rgb),.7); transition:transform .25s, box-shadow .25s; }
+  .btn-grad:hover { color:#fff; transform:translateY(-3px); box-shadow:0 16px 30px -8px rgba(var(--rgb),.8); }
+  .btn-ghost { border:1.5px solid rgba(255,255,255,.6); color:#fff; border-radius:50px; padding:.8rem 1.8rem; font-weight:600; transition:.25s; }
+  .btn-ghost:hover { background:#fff; color:var(--primary); }
+  .section { padding:96px 0; }
+  .eyebrow { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+             color:var(--primary); background:rgba(var(--rgb),.1); padding:.4rem .9rem; border-radius:50px; margin-bottom:1rem; }
+
+  /* ---------- Navbar ---------- */
+  .navbar { transition:background .3s, box-shadow .3s, padding .3s; padding:1rem 0; }
+  .navbar.scrolled { background:rgba(255,255,255,.85); backdrop-filter:blur(14px); box-shadow:0 4px 24px rgba(15,23,42,.08); padding:.55rem 0; }
+  .navbar-brand { font-weight:800; color:#fff; transition:color .3s; }
+  .navbar .nav-link { color:rgba(255,255,255,.85); font-weight:500; position:relative; transition:color .3s; }
+  .navbar .nav-link::after { content:""; position:absolute; left:50%; bottom:2px; width:0; height:2px; background:var(--primary);
+                              transition:.3s; transform:translateX(-50%); }
+  .navbar .nav-link:hover::after, .navbar .nav-link.active::after { width:60%; }
+  .navbar.scrolled .navbar-brand, .navbar.scrolled .nav-link { color:var(--ink); }
+  .navbar-toggler { border:0; box-shadow:none !important; color:#fff; font-size:1.6rem; }
+  .navbar.scrolled .navbar-toggler { color:var(--ink); }
+  @media(max-width:991px){ .navbar-collapse { background:#fff; border-radius:16px; padding:1rem; margin-top:.6rem; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+                           .navbar .nav-link { color:var(--ink); } }
+
+  /* ---------- Hero ---------- */
+  .hero { position:relative; min-height:100vh; display:flex; align-items:center; color:#fff; overflow:hidden;
+          background:linear-gradient(135deg,var(--d1) 0%,var(--d2) 50%,var(--d3) 100%); padding:120px 0 80px; }
+  .blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; animation:float 14s ease-in-out infinite; }
+  .blob.b1 { width:420px; height:420px; background:var(--primary); top:-100px; left:-100px; }
+  .blob.b2 { width:360px; height:360px; background:var(--g3); bottom:-80px; right:-60px; animation-delay:-5s; }
+  .blob.b3 { width:260px; height:260px; background:var(--accent); top:40%; left:55%; animation-delay:-9s; opacity:.35; }
+  @keyframes float { 0%,100%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(40px,-50px) scale(1.12);} }
+  .hero h1 { font-size:clamp(2.3rem,5.5vw,4rem); line-height:1.1; }
+  .hero .lead { color:#cbd5e1; max-width:540px; }
+  .pill { display:inline-flex; align-items:center; gap:.5rem; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+          backdrop-filter:blur(8px); padding:.45rem 1rem; border-radius:50px; font-size:.88rem; }
+  .pill .dot { width:8px; height:8px; border-radius:50%; background:#4ade80; animation:pulse 1.8s infinite; }
+  @keyframes pulse { 0%{ box-shadow:0 0 0 0 rgba(74,222,128,.7);} 70%{ box-shadow:0 0 0 10px rgba(74,222,128,0);} 100%{ box-shadow:0 0 0 0 rgba(74,222,128,0);} }
+  .hero-card { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(16px);
+               border-radius:24px; padding:2rem; animation:bob 6s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+  .hero-card .row-item { display:flex; justify-content:space-between; align-items:center; padding:.9rem 0; border-bottom:1px solid rgba(255,255,255,.15); }
+  .hero-card .row-item:last-child { border:0; }
+  .scroll-hint { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.7); font-size:1.5rem; animation:bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{ transform:translate(-50%,0);} 50%{ transform:translate(-50%,10px);} }
+
+  /* ---------- Highlights strip ---------- */
+  .strip { margin-top:-56px; position:relative; z-index:5; }
+  .strip .box { background:#fff; border-radius:20px; box-shadow:0 20px 50px -15px rgba(15,23,42,.25); padding:1.6rem 1rem; }
+  .strip .stat { text-align:center; padding:.4rem; }
+  .strip .stat b { display:block; font-size:1.7rem; font-weight:800; }
+  .strip .stat span { color:var(--muted); font-size:.85rem; }
+
+  /* ---------- Rooms ---------- */
+  .rooms-bg { background:var(--soft); }
+  .room-card { position:relative; background:#fff; border-radius:24px; padding:2rem 1.6rem; height:100%; cursor:pointer;
+               border:2px solid transparent; box-shadow:0 8px 30px rgba(15,23,42,.06); transition:transform .35s, box-shadow .35s, border-color .35s; overflow:hidden; }
+  .room-card::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; background:var(--grad); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+  .room-card:hover { transform:translateY(-10px); box-shadow:0 24px 50px -12px rgba(var(--rgb),.35); }
+  .room-card:hover::before, .room-card.active::before { transform:scaleX(1); }
+  .room-card.active { border-color:var(--primary); box-shadow:0 24px 50px -12px rgba(var(--rgb),.4); }
+  .room-icon { width:64px; height:64px; border-radius:18px; display:grid; place-items:center; font-size:1.7rem; color:#fff; background:var(--grad); margin-bottom:1.2rem;
+               transition:transform .4s; }
+  .room-card:hover .room-icon { transform:rotate(-8deg) scale(1.1); }
+  .room-card .price { font-size:2.4rem; font-weight:800; }
+  .room-card .price small { font-size:.95rem; color:var(--muted); font-weight:500; }
+  .room-card .dep { color:var(--muted); font-size:.92rem; }
+  .badge-pop { position:absolute; top:18px; right:-34px; transform:rotate(40deg); background:var(--accent); color:#fff; font-size:.7rem; font-weight:700; padding:.25rem 2.4rem; letter-spacing:.06em; }
+  .tick { position:absolute; top:16px; right:16px; width:28px; height:28px; border-radius:50%; background:var(--primary); color:#fff; display:grid; place-items:center;
+          transform:scale(0); transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .room-card.active .tick { transform:scale(1); }
+  .note { background:#fff; border-left:4px solid var(--primary); border-radius:12px; padding:1rem 1.2rem; box-shadow:0 6px 20px rgba(15,23,42,.05); }
+
+  /* ---------- Facilities ---------- */
+  .fac { background:#fff; border-radius:20px; padding:1.5rem; height:100%; border:1px solid var(--line); transition:.35s; }
+  .fac i { display:grid; place-items:center; width:54px; height:54px; border-radius:16px; font-size:1.5rem; color:var(--primary);
+           background:rgba(var(--rgb),.1); margin-bottom:1rem; transition:.35s; }
+  .fac:hover { transform:translateY(-8px); box-shadow:0 20px 40px -14px rgba(var(--rgb),.3); border-color:transparent; }
+  .fac:hover i { background:var(--grad); color:#fff; transform:scale(1.1) rotate(-6deg); }
+  .fac h6 { font-weight:700; margin:0; }
+  .food { background:var(--grad); color:#fff; border-radius:28px; padding:2.5rem; position:relative; overflow:hidden; }
+  .food::after { content:""; position:absolute; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.12); right:-60px; top:-80px; }
+
+  /* ---------- Location ---------- */
+  .loc-bg { background:var(--soft); }
+  .dist { background:#fff; border-radius:18px; padding:1.3rem 1.5rem; box-shadow:0 6px 24px rgba(15,23,42,.06); }
+  .map-wrap { border-radius:24px; overflow:hidden; box-shadow:0 20px 50px -15px rgba(15,23,42,.3); border:4px solid #fff; line-height:0; }
+  .map-wrap iframe { width:100%; height:420px; border:0; transition:filter .4s; }
+  @media(max-width:600px){ .map-wrap iframe { height:320px; } }
+  .bar { height:10px; border-radius:10px; background:var(--line); overflow:hidden; margin-top:.7rem; }
+  .bar span { display:block; height:100%; width:0; background:var(--grad); border-radius:10px; transition:width 1.4s cubic-bezier(.22,1,.36,1); }
+
+  /* ---------- FAQ ---------- */
+  .accordion-item { border:0; border-radius:16px !important; margin-bottom:.9rem; overflow:hidden; box-shadow:0 6px 22px rgba(15,23,42,.06); }
+  .accordion-button { font-weight:600; padding:1.15rem 1.4rem; }
+  .accordion-button:not(.collapsed) { color:var(--primary); background:rgba(var(--rgb),.07); box-shadow:none; }
+  .accordion-button:focus { box-shadow:none; }
+
+  /* ---------- Visit form ---------- */
+  .visit { background:linear-gradient(135deg,var(--d1),var(--d3)); color:#fff; position:relative; overflow:hidden; }
+  .glass { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(14px); border-radius:24px; padding:2.2rem; }
+  .form-control, .form-select { border-radius:14px; padding:.85rem 1rem; border:1.5px solid transparent; }
+  .form-control:focus, .form-select:focus { border-color:var(--primary-2); box-shadow:0 0 0 .25rem rgba(var(--rgb2),.25); }
+  .form-floating > label { color:var(--muted); }
+
+  /* ---------- Footer & floaters ---------- */
+  footer { background:var(--foot); color:#94a3b8; padding:48px 0 28px; }
+  footer a { color:#cbd5e1; text-decoration:none; }
+  .fab { position:fixed; right:22px; bottom:22px; z-index:50; display:flex; flex-direction:column; gap:12px; }
+  .fab a, .fab button { width:54px; height:54px; border-radius:50%; border:0; display:grid; place-items:center; color:#fff; font-size:1.5rem;
+                        box-shadow:0 10px 24px rgba(0,0,0,.25); transition:transform .25s; text-decoration:none; }
+  .fab a:hover, .fab button:hover { transform:scale(1.12); color:#fff; }
+  .fab .wa { background:#25d366; animation:pulse2 2.2s infinite; }
+  @keyframes pulse2 { 0%{ box-shadow:0 0 0 0 rgba(37,211,102,.6);} 70%{ box-shadow:0 0 0 16px rgba(37,211,102,0);} 100%{ box-shadow:0 0 0 0 rgba(37,211,102,0);} }
+  .fab .top { background:var(--primary); opacity:0; pointer-events:none; transform:translateY(10px); transition:.3s; }
+  .fab .top.show { opacity:1; pointer-events:auto; transform:none; }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal { opacity:0; transform:translateY(34px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  .d1{ transition-delay:.1s } .d2{ transition-delay:.2s } .d3{ transition-delay:.3s } .d4{ transition-delay:.4s }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .reveal { opacity:1; transform:none; }
+    html { scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg fixed-top" id="nav">
+  <div class="container">
+    <a class="navbar-brand" href="#top"><i class="bi bi-buildings-fill me-2"></i>IT HUB <span class="text-grad">COLIVING</span></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><i class="bi bi-list"></i></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+        <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#location">Location</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-grad btn-sm px-4" href="#visit">Book a Visit</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="pill mb-4 reveal"><span class="dot"></span> Now taking bookings · Hinjewadi, Pune</span>
+        <h1 class="mb-3 reveal d1">Your ideal <span class="text-grad">coliving</span> destination.</h1>
+        <p class="lead mb-4 reveal d2">Comfortable rooms, daily housekeeping, WiFi, laundry and electricity — all included in your monthly rent.</p>
+        <div class="d-flex flex-wrap gap-3 reveal d3">
+          <a href="#visit" class="btn btn-grad btn-lg">Schedule a Visit</a>
+          <a href="tel:7020773576" class="btn btn-ghost btn-lg"><i class="bi bi-telephone me-2"></i>7020773576</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block reveal d2">
+        <div class="hero-card">
+          <p class="text-uppercase small mb-2" style="letter-spacing:.12em;opacity:.8">Starting from</p>
+          <h2 class="display-5 mb-3">₹8,000<small class="fs-6 fw-normal opacity-75"> / month</small></h2>
+          <div class="row-item"><span><i class="bi bi-wifi me-2"></i>WiFi &amp; TV</span><i class="bi bi-check-circle-fill text-success"></i></div>
+          <div class="row-item"><span><i class="bi bi-lightning-charge me-2"></i>Electricity</span><i class="bi bi-check-circle-fill text-success"></i></div>
+          <div class="row-item"><span><i class="bi bi-basket me-2"></i>Laundry</span><i class="bi bi-check-circle-fill text-success"></i></div>
+          <div class="row-item"><span><i class="bi bi-stars me-2"></i>Daily housekeeping</span><i class="bi bi-check-circle-fill text-success"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#rooms" class="scroll-hint"><i class="bi bi-chevron-double-down"></i></a>
+</header>
+
+<!-- STRIP -->
+<div class="container strip">
+  <div class="box reveal">
+    <div class="row g-3">
+      <div class="col-6 col-md-3 stat"><b class="text-grad">3</b><span>Sharing options</span></div>
+      <div class="col-6 col-md-3 stat"><b class="text-grad">9+</b><span>Amenities included</span></div>
+      <div class="col-6 col-md-3 stat"><b class="text-grad">1.8 km</b><span>To Westside Mall</span></div>
+      <div class="col-6 col-md-3 stat"><b class="text-grad">24×7</b><span>CCTV security</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<section class="section rooms-bg" id="rooms" style="margin-top:-56px;padding-top:150px">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Rooms &amp; Pricing</span>
+      <h2 class="display-6">Pick the space that <span class="text-grad">suits you</span></h2>
+      <p class="text-secondary">Tap a card to choose — it carries over to the booking form.</p>
+    </div>
+    <div class="row g-4" id="roomGrid"></div>
+    <div class="note mt-4 reveal"><i class="bi bi-info-circle-fill text-primary me-2"></i>Rs. 1000 is deducted as a maintenance charge. Meal plans (three meals a day) are optional and not included above.</div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="section" id="facilities">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Included in rent</span>
+      <h2 class="display-6">Everything you need, <span class="text-grad">sorted</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-lg-3 reveal"><div class="fac"><i class="bi bi-tree"></i><h6>Lavishly designed terrace</h6></div></div>
+      <div class="col-6 col-lg-3 reveal d1"><div class="fac"><i class="bi bi-car-front"></i><h6>Two- &amp; four-wheeler parking</h6></div></div>
+      <div class="col-6 col-lg-3 reveal d2"><div class="fac"><i class="bi bi-tv"></i><h6>Television &amp; WiFi</h6></div></div>
+      <div class="col-6 col-lg-3 reveal d3"><div class="fac"><i class="bi bi-camera-video"></i><h6>CCTV surveillance</h6></div></div>
+      <div class="col-6 col-lg-3 reveal"><div class="fac"><i class="bi bi-stars"></i><h6>Daily housekeeping</h6></div></div>
+      <div class="col-6 col-lg-3 reveal d1"><div class="fac"><i class="bi bi-arrow-down-up"></i><h6>Elevator access</h6></div></div>
+      <div class="col-6 col-lg-3 reveal d2"><div class="fac"><i class="bi bi-droplet"></i><h6>Well-maintained bathrooms</h6></div></div>
+      <div class="col-6 col-lg-3 reveal d3"><div class="fac"><i class="bi bi-basket"></i><h6>Laundry facility</h6></div></div>
+      <div class="col-12 reveal"><div class="fac d-flex align-items-center gap-3"><i class="bi bi-lightning-charge mb-0"></i><h6>Electricity included — no separate bill to pay.</h6></div></div>
+    </div>
+
+    <div class="food mt-5 reveal">
+      <div class="row align-items-center position-relative" style="z-index:1">
+        <div class="col-md-8">
+          <h3 class="mb-2"><i class="bi bi-egg-fried me-2"></i>More food choices for you</h3>
+          <p class="mb-0 opacity-90">Three meals a day plans available — food options that suit your preferences and lifestyle.</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0"><a href="#visit" class="btn btn-light rounded-pill px-4 fw-semibold">Ask about meals</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section loc-bg" id="location">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6 reveal">
+        <span class="eyebrow">Location</span>
+        <h2 class="display-6 mb-3">Close to <span class="text-grad">everything</span> that matters</h2>
+        <p class="text-secondary"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Ozarkar Heights, Maan Road, Bodkewadi, Maan, Hinjewadi, Pune — strategically located near key office spaces and access roads.</p>
+        <a class="btn btn-grad mt-2" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ozarkar+Heights+Maan+Road+Bodkewadi+Hinjewadi+Pune"><i class="bi bi-map me-2"></i>Open in Google Maps</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="dist mb-3 reveal d1">
+          <div class="d-flex justify-content-between"><span class="fw-semibold"><i class="bi bi-building me-2 text-primary"></i>Wipro Phase 1</span><b>2.1 km</b></div>
+          <div class="bar"><span data-w="100"></span></div>
+        </div>
+        <div class="dist reveal d2">
+          <div class="d-flex justify-content-between"><span class="fw-semibold"><i class="bi bi-bag-heart me-2 text-primary"></i>Westside Mall</span><b>1.8 km</b></div>
+          <div class="bar"><span data-w="86"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-wrap mt-5 reveal">
+      <iframe title="IT HUB COLIVING PG location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://www.google.com/maps?q=Ozarkar+Heights+Maan+Road+Bodkewadi+Maan+Hinjewadi+Pune&z=15&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container" style="max-width:780px">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Important details</span>
+      <h2 class="display-6">Good to <span class="text-grad">know</span></h2>
+    </div>
+    <div class="accordion reveal" id="faqAcc">
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#f1">What is the notice period?</button></h2>
+        <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc"><div class="accordion-body text-secondary">30 days.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f2">Is there any deduction?</button></h2>
+        <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body text-secondary">Yes, Rs. 1000 is deducted as a maintenance charge.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f3">Do I pay extra for electricity?</button></h2>
+        <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body text-secondary">No. Electricity is included in the rent.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f4">Is laundry included?</button></h2>
+        <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body text-secondary">Yes, the laundry facility is included in the rent.</div></div></div>
+      <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f5">Are meals available?</button></h2>
+        <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body text-secondary">Yes, three meals a day plans are available.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="section visit" id="visit">
+  <div class="blob b1" style="opacity:.3"></div><div class="blob b2" style="opacity:.3"></div>
+  <div class="container position-relative">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 reveal">
+        <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff">Book a visit</span>
+        <h2 class="display-6">Don't miss out — <span class="text-grad">secure your spot</span> now!</h2>
+        <p class="text-white-50">We are looking forward to welcoming you for an unforgettable coliving experience. See you soon!</p>
+        <a href="tel:7020773576" class="fs-4 fw-bold text-white text-decoration-none"><i class="bi bi-telephone-fill me-2"></i>7020773576</a>
+      </div>
+      <div class="col-lg-7 reveal d1">
+        <form class="glass" id="visitForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6"><div class="form-floating">
+              <input type="text" class="form-control" id="name" placeholder="Name" required><label for="name">Your name</label></div></div>
+            <div class="col-md-6"><div class="form-floating">
+              <input type="tel" class="form-control" id="phone" placeholder="Phone" pattern="[0-9+ ]{10,15}" required><label for="phone">Phone number</label></div></div>
+            <div class="col-md-7"><div class="form-floating">
+              <select class="form-select" id="roomPref"></select><label for="roomPref">Room preference</label></div></div>
+            <div class="col-md-5"><div class="form-floating">
+              <input type="date" class="form-control" id="date" placeholder="Date"><label for="date">Visit date</label></div></div>
+            <div class="col-12"><button class="btn btn-grad w-100 btn-lg" type="submit"><i class="bi bi-whatsapp me-2"></i>Send enquiry on WhatsApp</button></div>
+            <div class="col-12 text-center small" id="msg" style="min-height:1.2em"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container text-center">
+    <h5 class="text-white mb-2"><i class="bi bi-buildings-fill me-2"></i>IT HUB COLIVING PG</h5>
+    <p class="mb-1">Ozarkar Heights, Maan Road, Bodkewadi, Maan, Hinjewadi, Pune</p>
+    <p><a href="tel:7020773576"><i class="bi bi-telephone me-1"></i>7020773576</a></p>
+    <small>© <span id="yr"></span> IT HUB COLIVING PG. All rights reserved.</small>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<div class="fab">
+  <button class="top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+  <a class="wa" href="https://wa.me/917020773576" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const rooms = [
+    { name:"Single Sharing", rent:15000, deposit:10000, icon:"bi-person-fill",  tag:"" },
+    { name:"Double Sharing", rent:9000,  deposit:3000,  icon:"bi-people-fill",  tag:"POPULAR" },
+    { name:"Triple Sharing", rent:8000,  deposit:3000,  icon:"bi-person-hearts", tag:"BEST VALUE" }
+  ];
+  const fmt = n => "₹" + n.toLocaleString("en-IN");
+  let selected = 1;
+
+  const grid = document.getElementById("roomGrid");
+  const pref = document.getElementById("roomPref");
+
+  function render() {
+    grid.innerHTML = rooms.map((r, i) => `
+      <div class="col-md-4 reveal in d${i + 1}">
+        <div class="room-card ${i === selected ? "active" : ""}" data-i="${i}" tabindex="0" role="button" aria-pressed="${i === selected}">
+          ${r.tag ? `<span class="badge-pop">${r.tag}</span>` : ""}
+          <span class="tick"><i class="bi bi-check-lg"></i></span>
+          <div class="room-icon"><i class="bi ${r.icon}"></i></div>
+          <h4>${r.name}</h4>
+          <div class="price">${fmt(r.rent)}<small> / month</small></div>
+          <div class="dep mt-1"><i class="bi bi-shield-check me-1"></i>Deposit: ${fmt(r.deposit)}</div>
+        </div>
+      </div>`).join("");
+    grid.querySelectorAll(".room-card").forEach(el => {
+      const pick = () => { selected = +el.dataset.i; pref.value = selected; render(); };
+      el.addEventListener("click", pick);
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+
+  pref.innerHTML = rooms.map((r, i) => `<option value="${i}">${r.name} – ${fmt(r.rent)}/month</option>`).join("");
+  pref.value = selected;
+  pref.addEventListener("change", () => { selected = +pref.value; render(); });
+  document.getElementById("date").min = new Date().toISOString().split("T")[0];
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  render();
+
+  document.getElementById("visitForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const msg = document.getElementById("msg");
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone");
+    if (!name || !phone.checkValidity() || !phone.value.trim()) {
+      msg.className = "text-warning"; msg.textContent = "Please enter your name and a valid phone number."; return;
+    }
+    const date = document.getElementById("date").value;
+    const text = `Hi, I'm ${name} (${phone.value.trim()}). I'd like to visit IT HUB COLIVING PG and I'm interested in ${rooms[pref.value].name}` + (date ? ` on ${date}.` : ".");
+    window.open("https://wa.me/917020773576?text=" + encodeURIComponent(text), "_blank");
+    msg.className = "text-success"; msg.textContent = "Opening WhatsApp to send your enquiry…";
+  });
+
+  /* Navbar state, back-to-top, active link */
+  const nav = document.getElementById("nav"), toTop = document.getElementById("toTop");
+  const links = [...document.querySelectorAll(".navbar .nav-link")];
+  const secs = links.map(l => document.querySelector(l.getAttribute("href")));
+  function onScroll() {
+    nav.classList.toggle("scrolled", scrollY > 40);
+    toTop.classList.toggle("show", scrollY > 500);
+    const y = scrollY + 140;
+    links.forEach((l, i) => l.classList.toggle("active", secs[i].offsetTop <= y && secs[i].offsetTop + secs[i].offsetHeight > y));
+  }
+  addEventListener("scroll", onScroll, { passive:true }); onScroll();
+  toTop.addEventListener("click", () => scrollTo({ top:0, behavior:"smooth" }));
+
+  /* Close mobile menu on link click */
+  links.forEach(l => l.addEventListener("click", () => {
+    const m = document.getElementById("menu");
+    if (m.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(m).hide();
+  }));
+
+  /* Scroll reveal + distance bars */
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    en.target.querySelectorAll("[data-w]").forEach(b => b.style.width = b.dataset.w + "%");
+    io.unobserve(en.target);
+  }), { threshold:.15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
